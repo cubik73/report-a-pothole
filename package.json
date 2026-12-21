@@ -1,0 +1,43 @@
+{
+  "name": "report-a-pothole",
+  "version": "1.0.0",
+  "description": "Demo multi-page form built with GOV.UK Frontend, Express and TypeScript",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build:css && npm run build:ts",
+    "build:css": "sass --load-path=node_modules --style=compressed --no-source-map --quiet-deps src/styles/app.scss public/app.css",
+    "build:ts": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "dev": "npm run build && npm start",
+    "typecheck": "tsc",
+    "test:unit": "npm run build:ts && node --test dist/*.test.js",
+    "test:e2e": "npm run build && playwright test",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e"
+  },
+  "dependencies": {
+    "exifreader": "^4.58.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "govuk-frontend": "^6.6.0",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^22.20.8",
+    "@types/nunjucks": "^3.2.7",
+    "sass": "^2.2.0",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.66.0",
+    "chokidar": "5.0.0"
+  }
+}

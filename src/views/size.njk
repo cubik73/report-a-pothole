@@ -1,0 +1,15 @@
+{% extends "question.njk" %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+{% block question %}
+  {% set items = [] %}
+  {% for value, text in sizes %}
+    {% set items = (items.push({ value: value, text: text }), items) %}
+  {% endfor %}
+  {{ govukRadios({
+    name: "size", value: answers.size, items: items,
+    fieldset: { legend: { text: page.title, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+    hint: { text: "Estimate from a safe place. Do not step into the road to measure it." },
+    errorMessage: { text: errors.size } if errors.size
+  }) }}
+{% endblock %}

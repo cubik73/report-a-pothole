@@ -1,0 +1,30 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% set title = "Check your answers" %}
+
+{% block content %}
+  {% set coordinates = answers.latitude + ", " + answers.longitude if answers.latitude else "Not provided" %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Check your answers before sending your report</h1>
+      {{ govukSummaryList({ rows: [
+        { key: { text: "Road" }, value: { text: answers.road },
+          actions: { items: [{ href: "/location#road", text: "Change", visuallyHiddenText: "road" }] } },
+        { key: { text: "Town, city or village" }, value: { text: answers.town },
+          actions: { items: [{ href: "/location#town", text: "Change", visuallyHiddenText: "town, city or village" }] } },
+        { key: { text: "Coordinates" }, value: { text: coordinates },
+          actions: { items: [{ href: "/location#latitude", text: "Change", visuallyHiddenText: "coordinates" }] } },
+        { key: { text: "Width" }, value: { text: size },
+          actions: { items: [{ href: "/size", text: "Change", visuallyHiddenText: "width" }] } },
+        { key: { text: "First noticed" }, value: { text: noticed },
+          actions: { items: [{ href: "/noticed", text: "Change", visuallyHiddenText: "date first noticed" }] } },
+        { key: { text: "Email address" }, value: { text: answers.email or "Not provided" },
+          actions: { items: [{ href: "/email", text: "Change", visuallyHiddenText: "email address" }] } }
+      ] }) }}
+      <form method="post" novalidate>
+        {{ govukButton({ text: "Send report", preventDoubleClick: true }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

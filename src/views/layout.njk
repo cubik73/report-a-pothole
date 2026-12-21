@@ -1,0 +1,28 @@
+{% extends "govuk/template.njk" %}
+{% from "govuk/components/generic-header/macro.njk" import govukGenericHeader %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+
+{% block pageTitle %}{{ "Error: " if errors and errors | length }}{{ title or page.title }} – Report a pothole (demo){% endblock %}
+
+{% block head %}<link rel="stylesheet" href="/public/app.css">{% endblock %}
+{% block headIcons %}<link rel="icon" href="data:,">{% endblock %}
+
+{# Not a government service: no GOV.UK logo, crown or crest. #}
+{% block govukHeader %}{{ govukGenericHeader({ logoText: "Report a pothole", url: "/" }) }}{% endblock %}
+{% block govukFooter %}{% endblock %}
+
+{% block beforeContent %}
+  {{ govukPhaseBanner({
+    tag: { text: "Demo" },
+    text: "This is a portfolio project, not a government service. Reports are not sent to anyone, so use made-up details."
+  }) }}
+  {% if backLink %}{{ govukBackLink({ href: backLink }) }}{% endif %}
+{% endblock %}
+
+{% block bodyEnd %}
+  <script type="module" nonce="{{ cspNonce }}">
+    import { initAll } from '/public/govuk-frontend.min.js'
+    initAll()
+  </script>
+{% endblock %}

@@ -1,0 +1,4 @@
+// GDS Transport is licensed for services on GOV.UK only, so this demo uses Arial.
+@use "govuk-frontend/dist/govuk" with (
+  $govuk-font-family: (arial, sans-serif)
+);

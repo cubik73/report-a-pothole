@@ -1,0 +1,20 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% set title = "Report a pothole" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-xl">Report a pothole</h1>
+      <p class="govuk-body">Use this demo service to report a pothole in a road, pavement or cycle lane.</p>
+      <p class="govuk-body">You will be asked:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>where the pothole is</li>
+        <li>how wide it is</li>
+        <li>when you first noticed it</li>
+        <li>for your email address, if you want updates</li>
+      </ul>
+      {{ govukButton({ text: "Start now", href: "/" + firstPage, isStartButton: true }) }}
+    </div>
+  </div>
+{% endblock %}

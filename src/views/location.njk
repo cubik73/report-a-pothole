@@ -1,0 +1,55 @@
+{% extends "question.njk" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/fieldset/macro.njk" import govukFieldset %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script defer src="/public/exif-reader.js"></script>
+  <script type="module" src="/public/find-location.js"></script>
+{% endblock %}
+
+{% block question %}
+  <h1 class="govuk-heading-l">{{ page.title }}</h1>
+  {{ govukInput({
+    id: "road", name: "road", value: answers.road,
+    label: { text: "Road name or number" },
+    hint: { text: "For example, Park Row or A660" },
+    errorMessage: { text: errors.road } if errors.road
+  }) }}
+  {{ govukInput({
+    id: "town", name: "town", value: answers.town,
+    label: { text: "Town, city or village" },
+    classes: "govuk-!-width-two-thirds",
+    errorMessage: { text: errors.town } if errors.town
+  }) }}
+  {% call govukFieldset({
+    describedBy: "coordinates-hint",
+    legend: { text: "Coordinates (optional)", classes: "govuk-fieldset__legend--m" }
+  }) %}
+    <div id="coordinates-hint" class="govuk-hint">You can copy these from a map app. For example, 53.79648 and -1.54785</div>
+    {# Shown by find-location.js, because both options need JavaScript. #}
+    <div id="find-location" hidden>
+      {{ govukButton({ text: "Use my current location", type: "button", classes: "govuk-button--secondary", id: "use-device" }) }}
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="photo">Or get the location from a photo</label>
+        <div id="photo-hint" class="govuk-hint">The photo stays on your device. It must have been taken with location turned on.</div>
+        {# No accept attribute: "image/*" makes some phones strip the location. No name: the file is never submitted. #}
+        <input class="govuk-file-upload" type="file" id="photo" aria-describedby="photo-hint">
+      </div>
+      <p id="location-status" class="govuk-body" role="status"></p>
+    </div>
+    {{ govukInput({
+      id: "latitude", name: "latitude", value: answers.latitude,
+      label: { text: "Latitude" },
+      classes: "govuk-input--width-10", spellcheck: false,
+      errorMessage: { text: errors.latitude } if errors.latitude
+    }) }}
+    {{ govukInput({
+      id: "longitude", name: "longitude", value: answers.longitude,
+      label: { text: "Longitude" },
+      classes: "govuk-input--width-10", spellcheck: false,
+      errorMessage: { text: errors.longitude } if errors.longitude
+    }) }}
+  {% endcall %}
+{% endblock %}

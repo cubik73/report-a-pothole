@@ -1,0 +1,14 @@
+{% extends "layout.njk" %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% set title = "Report complete" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {{ govukPanel({ titleText: "Report complete", html: "Your reference number<br><strong>" + reference + "</strong>" }) }}
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">This is a demo, so your report was not sent to a council and your answers have been deleted.</p>
+      <p class="govuk-body"><a class="govuk-link" href="/">Report another pothole</a></p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "question.njk" %}
+{% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+
+{% block question %}
+  {% set message = errors["noticed-day"] or errors["noticed-month"] or errors["noticed-year"] %}
+  {{ govukDateInput({
+    id: "noticed", namePrefix: "noticed",
+    fieldset: { legend: { text: page.title, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+    hint: { text: "For example, 27 3 2026" },
+    errorMessage: { text: message } if message,
+    values: { day: answers["noticed-day"], month: answers["noticed-month"], year: answers["noticed-year"] }
+  }) }}
+{% endblock %}

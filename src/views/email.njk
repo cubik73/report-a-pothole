@@ -1,0 +1,11 @@
+{% extends "question.njk" %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+{% block question %}
+  {{ govukInput({
+    id: "email", name: "email", value: answers.email, type: "email", autocomplete: "email", spellcheck: false,
+    label: { text: page.title, isPageHeading: true, classes: "govuk-label--l" },
+    hint: { text: "Only needed if you want updates about this report." },
+    errorMessage: { text: errors.email } if errors.email
+  }) }}
+{% endblock %}
